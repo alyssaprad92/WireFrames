@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIMPL Bedside – Assessment Workflow Wireframes</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f5f4f0;
+      color: #1a1a1a;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+    }
+
+    h1 {
+      font-size: 18px;
+      font-weight: 500;
+      color: #1a1a1a;
+      margin-bottom: 4px;
+    }
+    .subtitle {
+      font-size: 13px;
+      color: #888;
+      margin-bottom: 28px;
+    }
+
+    .path-toggle {
+      display: flex;
+      border: 0.5px solid #bbb;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+    .pt-btn {
+      flex: 1;
+      padding: 8px 16px;
+      font-size: 12px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      color: #666;
+    }
+    .pt-btn.active {
+      background: #EEEDFE;
+      color: #3C3489;
+      font-weight: 500;
+    }
+
+    .phone {
+      width: 320px;
+      border: 1.5px solid #ccc;
+      border-radius: 36px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.08);
+    }
+
+    .status-bar {
+      background: #f1f0ea;
+      padding: 10px 20px 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: #888;
+    }
+    .status-bar .app-name { font-weight: 500; color: #444; }
+
+    .app-header {
+      padding: 10px 16px 8px;
+      border-bottom: 0.5px solid #e5e5e3;
+    }
+    .back-btn {
+      background: none;
+      border: none;
+      font-size: 12px;
+      color: #888;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 0;
+      margin-bottom: 6px;
+    }
+    .step-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .step-label { font-size: 10px; color: #888; }
+    .progress-bar {
+      height: 3px;
+      background: #e5e5e3;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: #534AB7;
+      border-radius: 2px;
+      transition: width 0.3s ease;
+    }
+
+    .screen-wrap {
+      padding: 16px;
+      min-height: 430px;
+    }
+
+    .wf-screen { display: none; }
+    .wf-screen.active { display: block; }
+
+    .q-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: #1a1a1a;
+      margin-bottom: 3px;
+    }
+    .q-prompt {
+      font-size: 11px;
+      color: #888;
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    .wf-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 11px;
+      border: 0.5px solid #e0e0dc;
+      border-radius: 8px;
+      margin-bottom: 7px;
+      cursor: pointer;
+      background: #fff;
+    }
+    .wf-option.sel {
+      border: 1.5px solid #534AB7;
+      background: #EEEDFE;
+    }
+
+    .wf-dot {
+      width: 16px; height: 16px;
+      border-radius: 50%;
+      border: 1.5px solid #ccc;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .wf-dot.sel {
+      border-color: #534AB7;
+      background: #534AB7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .wf-dot.sel::after {
+      content: '';
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: white;
+    }
+
+    .opt-label { font-size: 12px; color: #1a1a1a; line-height: 1.4; }
+    .opt-label.sel { color: #3C3489; }
+    .opt-help {
+      font-size: 10px;
+      color: #888;
+      line-height: 1.45;
+      margin-top: 3px;
+    }
+    .opt-help.sel { color: #534AB7; opacity: 0.85; }
+
+    .badge-cvl {
+      display: inline-block;
+      font-size: 9px;
+      background: #EEEDFE;
+      color: #534AB7;
+      border-radius: 4px;
+      padding: 2px 7px;
+      margin-bottom: 10px;
+      font-weight: 500;
+    }
+
+    .required-tag {
+      display: inline-block;
+      font-size: 10px;
+      background: #FCEBEB;
+      color: #A32D2D;
+      border-radius: 4px;
+      padding: 1px 6px;
+      margin-left: 5px;
+      vertical-align: middle;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 110px;
+      font-size: 11px;
+      padding: 9px;
+      border: 0.5px solid #bbb;
+      border-radius: 8px;
+      resize: none;
+      background: #fff;
+      color: #1a1a1a;
+      font-family: inherit;
+      line-height: 1.5;
+    }
+    textarea:focus { outline: none; border-color: #534AB7; }
+
+    .confirm-icon {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      background: #EAF3DE;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 12px;
+    }
+    .summary-box {
+      background: #f5f4f0;
+      border-radius: 8px;
+      padding: 12px;
+      margin-top: 8px;
+    }
+    .summary-box table { width: 100%; border-collapse: collapse; font-size: 11px; }
+    .summary-box td { padding: 3px 0; }
+    .summary-box td:first-child { color: #888; }
+    .summary-box td:last-child { text-align: right; color: #1a1a1a; }
+
+    .more-label {
+      text-align: center;
+      font-size: 10px;
+      color: #aaa;
+      padding: 6px 0;
+    }
+
+    .bottom-bar {
+      padding: 12px 16px;
+      border-top: 0.5px solid #e5e5e3;
+    }
+    .next-btn {
+      width: 100%;
+      padding: 11px;
+      background: #534AB7;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .next-btn:hover { background: #3C3489; }
+
+    .caption {
+      font-size: 11px;
+      color: #aaa;
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    footer {
+      margin-top: 40px;
+      font-size: 11px;
+      color: #bbb;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>SIMPL Bedside – Assessment Workflow</h1>
+  <p class="subtitle">Interactive wireframes · Click through to preview each screen</p>
+
+  <div class="path-toggle">
+    <button class="pt-btn active" id="btn-std" onclick="setPath('standard', event)">Standard procedure</button>
+    <button class="pt-btn" id="btn-cvl" onclick="setPath('cvl', event)">CVL / Arterial line</button>
+  </div>
+
+  <div class="phone">
+
+    <div class="status-bar">
+      <span>9:41</span>
+      <span class="app-name">SIMPL Bedside</span>
+      <i class="ti ti-wifi" style="font-size:13px;"></i>
+    </div>
+
+    <div class="app-header">
+      <button class="back-btn" id="back-btn" onclick="prevScreen()">
+        <i class="ti ti-arrow-left"></i> Back
+      </button>
+      <div class="step-row">
+        <span class="step-label" id="step-label">Activity</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="pfill" style="width: 0%;"></div>
+      </div>
+    </div>
+
+    <div class="screen-wrap">
+
+      <!-- Activity selection -->
+      <div class="wf-screen active" id="s-activity">
+        <p class="q-title">New assessment</p>
+        <p class="q-prompt">Select the procedure performed</p>
+        <div class="wf-option sel">
+          <div class="wf-dot sel"></div>
+          <span class="opt-label sel" id="act-label">Intraosseous (IO) Access</span>
+        </div>
+        <div class="wf-option">
+          <div class="wf-dot"></div>
+          <span class="opt-label">Tube Thoracostomy (Chest Tube)</span>
+        </div>
+        <div class="wf-option">
+          <div class="wf-dot"></div>
+          <span class="opt-label">Paracentesis</span>
+        </div>
+        <div class="more-label">+ 23 more activities</div>
+      </div>
+
+      <!-- Anatomical location (CVL/Arterial only) -->
+      <div class="wf-screen" id="s-location">
+        <span class="badge-cvl">CVL / Arterial line only</span>
+        <p class="q-title">Anatomical location</p>
+        <p class="q-prompt" id="loc-prompt">Please specify anatomical location of the central venous catheterization</p>
+        <div class="wf-option sel">
+          <div class="wf-dot sel"></div>
+          <span class="opt-label sel">Internal jugular</span>
+        </div>
+        <div class="wf-option">
+          <div class="wf-dot"></div>
+          <span class="opt-label">Subclavian</span>
+        </div>
+        <div class="wf-option">
+          <div class="wf-dot"></div>
+          <span class="opt-label">Femoral</span>
+        </div>
+      </div>
+
+      <!-- Guidance -->
+      <div class="wf-screen" id="s-guidance">
+        <p class="q-title">Guidance</p>
+        <p class="q-prompt">How much guidance did you provide for the majority of the critical portion of this procedure?</p>
+        <div class="wf-option sel">
+          <div class="wf-dot sel"></div>
+          <span class="opt-label sel">Supervision only</span>
+        </div>
+        <div class="wf-option">
+          <div class="wf-dot"></div>
+          <span class="opt-label">Passive help</span>
+        </div>
+        <div class="wf-option">
+          <div class="wf-dot"></div>
+          <span class="opt-label">Active help</span>
+        </div>
+        <div class="wf-option">
+          <div class="wf-dot"></div>
+          <span class="opt-label">Show &amp; tell</span>
+        </div>
+      </div>
+
+      <!-- Performance -->
+      <div class="wf-screen" id="s-performance">
+        <p class="q-title">Performance</p>
+        <p class="q-prompt">What was this resident's performance for the majority of the critical portion of this procedure?</p>
+        <div class="wf-option">
+          <div class="wf-dot"></div>
+          <div>
+            <div class="opt-label">Unprepared / critical deficiency</div>
+            <div class="opt-help">Demonstrated significant gaps in preparation and execution for this procedure, with performance issues that required close supervision to support patient safety and procedural success.</div>
+          </div>
+        </div>
+        <div class="wf-option">
+          <div class="wf-dot"></div>
+          <div>
+            <div class="opt-label">Inexperienced w/ procedure</div>
+            <div class="opt-help">Trainee is in an early stage of development with this procedure and would benefit from additional practice and guidance to improve technique, efficiency, and anticipatory planning.</div>
+          </div>
+        </div>
+        <div class="wf-option sel">
+          <div class="wf-dot sel"></div>
+          <div>
+            <div class="opt-label sel">Intermediate performance</div>
+            <div class="opt-help sel">Performance reflects an intermediate stage of development. Procedural elements are generally appropriate for the trainee's level of experience, with some variability. Continued learning is needed to be able to perform this procedure without direct supervision.</div>
+          </div>
+        </div>
+        <div class="wf-option">
+          <div class="wf-dot"></div>
+          <div>
+            <div class="opt-label">Practice-ready performance</div>
+            <div class="opt-help">Trainee is ready to perform this operation safely, effectively and independently.</div>
+          </div>
+        </div>
+        <div class="wf-option">
+          <div class="wf-dot"></div>
+          <div>
+            <div class="opt-label">Can teach others</div>
+            <div class="opt-help">Trainee demonstrates a mastery of this procedure that exceeds the level expected of graduating trainees, with sufficient skill and understanding to mentor others, including explaining rationale, technique, and management of complications.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Complexity -->
+      <div class="wf-screen" id="s-complexity">
+        <p class="q-title">Complexity</p>
+        <p class="q-prompt">How complex was the procedure relative to similar procedures?</p>
+        <div class="wf-option">
+          <div class="wf-dot"></div>
+          <span class="opt-label">Easiest</span>
+        </div>
+        <div class="wf-option sel">
+          <div class="wf-dot sel"></div>
+          <span class="opt-label sel">Average</span>
+        </div>
+        <div class="wf-option">
+          <div class="wf-dot"></div>
+          <span class="opt-label">Hardest</span>
+        </div>
+      </div>
+
+      <!-- Feedback -->
+      <div class="wf-screen" id="s-feedback">
+        <p class="q-title">Feedback <span class="required-tag">Required</span></p>
+        <p class="q-prompt">Please provide specific and actionable feedback for the individual.</p>
+        <textarea>Good technique during cannulation. Focus on improving sterile field setup and anticipating wire resistance before it occurs.</textarea>
+        <p style="font-size: 10px; color: #aaa; margin-top: 6px;">Response required within 7 days of procedure date.</p>
+      </div>
+
+      <!-- Confirmation -->
+      <div class="wf-screen" id="s-confirm">
+        <div style="text-align: center; padding: 24px 0 16px;">
+          <div class="confirm-icon">
+            <i class="ti ti-check" style="font-size: 24px; color: #3B6D11;"></i>
+          </div>
+          <p style="font-size: 14px; font-weight: 500; margin-bottom: 4px;">Assessment submitted</p>
+          <p style="font-size: 12px; color: #888;">The resident has been notified.</p>
+        </div>
+        <div class="summary-box">
+          <p style="font-size: 10px; font-weight: 500; color: #aaa; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px;">Summary</p>
+          <table>
+            <tr><td>Activity</td><td id="sum-act">IO Access</td></tr>
+            <tr id="sum-loc-row" style="display: none;"><td>Location</td><td>Internal jugular</td></tr>
+            <tr><td>Guidance</td><td>Supervision only</td></tr>
+            <tr><td>Performance</td><td>Intermediate</td></tr>
+            <tr><td>Complexity</td><td>Average</td></tr>
+          </table>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="bottom-bar">
+      <button class="next-btn" id="next-btn" onclick="nextScreen()">Continue</button>
+    </div>
+  </div>
+
+  <p class="caption" id="caption">Screen 1 of 6 — Activity selection</p>
+
+  <footer>SIMPL Bedside 2.0 · Wireframes · For internal review only</footer>
+
+  <script>
+    var path = 'standard';
+    var cur = 0;
+
+    var stdFlow = ['s-activity','s-guidance','s-performance','s-complexity','s-feedback','s-confirm'];
+    var cvlFlow = ['s-activity','s-location','s-guidance','s-performance','s-complexity','s-feedback','s-confirm'];
+
+    var labels = {
+      's-activity':    'Activity selection',
+      's-location':    'Anatomical location',
+      's-guidance':    'Guidance',
+      's-performance': 'Performance',
+      's-complexity':  'Complexity',
+      's-feedback':    'Feedback',
+      's-confirm':     'Submission confirmation'
+    };
+
+    function flow() { return path === 'cvl' ? cvlFlow : stdFlow; }
+
+    function render() {
+      var f = flow();
+      var sid = f[cur];
+
+      document.querySelectorAll('.wf-screen').forEach(function(s){ s.classList.remove('active'); });
+      document.getElementById(sid).classList.add('active');
+
+      var pct = f.length > 1 ? Math.round((cur / (f.length - 1)) * 100) : 0;
+      document.getElementById('pfill').style.width = pct + '%';
+
+      var stepTxt = cur === 0 ? 'Activity' : cur === f.length - 1 ? 'Complete' : 'Step ' + cur + ' of ' + (f.length - 2);
+      document.getElementById('step-label').textContent = stepTxt;
+
+      document.getElementById('back-btn').style.visibility = cur === 0 ? 'hidden' : 'visible';
+
+      var btn = document.getElementById('next-btn');
+      if (cur === f.length - 1) {
+        btn.textContent = 'Start new assessment';
+      } else if (cur === f.length - 2) {
+        btn.textContent = 'Submit assessment';
+      } else {
+        btn.textContent = 'Continue';
+      }
+
+      document.getElementById('caption').textContent =
+        'Screen ' + (cur + 1) + ' of ' + f.length + ' — ' + labels[sid];
+    }
+
+    function nextScreen() {
+      var f = flow();
+      if (cur < f.length - 1) { cur++; render(); }
+      else { cur = 0; render(); }
+    }
+
+    function prevScreen() {
+      if (cur > 0) { cur--; render(); }
+    }
+
+    function setPath(p, e) {
+      path = p; cur = 0;
+      document.querySelectorAll('.pt-btn').forEach(function(b){ b.classList.remove('active'); });
+      e.target.classList.add('active');
+
+      if (p === 'cvl') {
+        document.getElementById('act-label').textContent = 'Central Venous Catheterization';
+        document.getElementById('sum-act').textContent = 'Central Venous Cath.';
+        document.getElementById('sum-loc-row').style.display = '';
+        document.getElementById('loc-prompt').textContent = 'Please specify anatomical location of the central venous catheterization';
+      } else {
+        document.getElementById('act-label').textContent = 'Intraosseous (IO) Access';
+        document.getElementById('sum-act').textContent = 'IO Access';
+        document.getElementById('sum-loc-row').style.display = 'none';
+      }
+      render();
+    }
+
+    render();
+  </script>
+</body>
+</html>
